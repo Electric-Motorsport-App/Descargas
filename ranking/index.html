@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ranking Electric Motorsport</title>
+<meta name="claude:search" content="Ranking semanal de pilotos de iRacing: una clasificación de velocidad, otra de estabilidad, la general y la de equipos, con una tabla por cada coche y circuito. Se elige la semana y la tabla. Fondo negro con azul eléctrico, como un panel de tiempos.">
+<link rel="icon" href="marca/emblema.webp">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <a class="marca" href="#ranking" aria-label="Electric Motorsport, inicio"><img src="marca/emblema.webp" alt="" width="62" height="56"><img src="marca/letras.webp" alt="Electric Motorsport" width="158" height="28"></a>
+  <nav><a href="#ranking">Ranking</a><a href="#tablas">Coches y circuitos</a><a href="#reglas">Cómo se puntúa</a><a href="#equipos">Tu equipo</a></nav>
+</header>
+<p id="aviso" hidden>Datos de prueba: los pilotos, los equipos y los tiempos son inventados.</p>
+<main>
+<section id="ranking">
+  <div class="titulo"><div><h1>Los más rápidos de la semana</h1><p id="fechas" role="status">Cargando los tiempos…</p></div>
+    <label for="semana">Semana<select id="semana"></select></label></div>
+  <div id="lideres"></div>
+  <div class="tabs" role="tablist" aria-label="Clasificaciones" id="tabs"></div>
+  <div id="clasificacion" role="tabpanel"></div>
+</section>
+<section id="tablas">
+  <h2>Coches y circuitos</h2>
+  <label for="tabla">Elige una tabla<select id="tabla"></select></label>
+  <p id="notaTabla"></p>
+  <div id="combinacion"></div>
+</section>
+<section id="reglas">
+  <h2>Cómo se puntúa</h2>
+  <dl id="explica"></dl>
+</section>
+<section id="equipos">
+  <h2>Mete a tu equipo</h2>
+  <ol>
+    <li><b>El capitán lo inscribe</b>Nombre, logo y un contacto. Electric Motorsport lo revisa y lo aprueba.</li>
+    <li><b>Recibe un código de equipo</b>Es el mismo para todos sus pilotos.</li>
+    <li><b>Cada piloto lo pone en Spotter IA</b>Acepta que se publiquen su nombre y sus tiempos, y corre. La app envía las vueltas sola.</li>
+  </ol>
+  <p class="pronto">Las inscripciones todavía no están abiertas.</p>
+</section>
+</main>
+<footer>Ranking de Electric Motorsport. No es un servicio oficial de iRacing.</footer>
+<script src="app.js"></script>
+</body>
+</html>

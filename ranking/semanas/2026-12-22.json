@@ -1,0 +1,44 @@
+{
+ "semana": "2026-12-22",
+ "fin": "2026-12-29",
+ "prueba": false,
+ "reglas": {
+  "pilotosMinimos": 3,
+  "vueltasSeguidas": 10,
+  "margenPropio": 0.02,
+  "margenLider": 0.04,
+  "pesoVelocidad": 0.6,
+  "puntosPorCientoVelocidad": 20,
+  "puntosPorCientoEstabilidad": 50,
+  "pilotosPorEquipo": 3
+ },
+ "general": [],
+ "rapidos": [],
+ "estables": [],
+ "equipos": [],
+ "tablas": [
+  {
+   "clave": "BMW M4 G82 GT4 EVO|Road America, Full Course|seco",
+   "coche": "BMW M4 G82 GT4 EVO",
+   "circuito": "Road America, Full Course",
+   "mojado": false,
+   "puntua": false,
+   "filas": [
+    {
+     "nombre": "Diego Rovina Blanco",
+     "equipo": "Electric Motorsport",
+     "mejor": 137.1269,
+     "pista": 24,
+     "vueltas": 1,
+     "estable": null
+    }
+   ]
+  }
+ ],
+ "vueltas": {
+  "cuentan": 1,
+  "descartadas": 0,
+  "revision": 0
+ },
+ "cerrada": false
+}
