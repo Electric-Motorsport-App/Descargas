@@ -14,7 +14,7 @@ const tramo = e => { const y = t => 19 - Math.max(-1, Math.min(1, (t - e.media) 
   return `<svg class="tramo" viewBox="0 0 200 38" role="img" aria-label="${e.tiempos.length} vueltas seguidas, a ${num(e.desvio, 3)} segundos de su media"><line x1="0" x2="200" y1="19" y2="19"/>${e.tiempos.map((t, i) => `<circle cx="${(8 + i * 184 / (e.tiempos.length - 1)).toFixed(1)}" cy="${y(t).toFixed(1)}" r="3.4"/>`).join('')}</svg>`; };
 
 let datos, vista = 'general';
-const pocos = () => vacio(`Todavía no hay ninguna tabla con ${datos.reglas.pilotosMinimos} pilotos. Los tiempos que hay están en Coches y circuitos.`);
+const pocos = () => vacio('Esta semana todavía no puntúa nadie. Los tiempos que haya están en Coches y circuitos.');
 const vistas = {
   general: ['General', () => { const r = datos.reglas, a = r.pesoVelocidad, tope = Math.max(100, ...datos.general.map(f => f.total));
     return !datos.general.length ? pocos() : `<p><i class="clave"></i><span>Velocidad</span><i class="clave"></i>Estabilidad</p>` + tabla(['', 'Piloto', 'Puntos', 'De dónde salen', 'Con qué'], datos.general.map(f =>
@@ -33,7 +33,7 @@ function pintaVista() {
 }
 function pintaTabla() {
   const t = datos.tablas[$('tabla').value];
-  $('notaTabla').textContent = !t ? '' : t.puntua ? `${t.filas.length} pilotos. Puntúa para la general.` : `${t.filas.length === 1 ? '1 piloto' : t.filas.length + ' pilotos'}. Para puntuar en la general hacen falta ${datos.reglas.pilotosMinimos}.`;
+  $('notaTabla').textContent = !t ? '' : t.puntua ? `${t.filas.length === 1 ? '1 piloto' : t.filas.length + ' pilotos'}. Puntúa para la general.` : `${t.filas.length === 1 ? '1 piloto' : t.filas.length + ' pilotos'}. Para puntuar en la general hacen falta ${datos.reglas.pilotosMinimos}.`;
   $('combinacion').innerHTML = !t ? vacio('Esta semana todavía no hay tiempos.') : tabla(['', 'Piloto', 'Mejor vuelta', 'Diferencia', 'Ritmo estable', 'Vueltas limpias'], t.filas.map((f, i) =>
     `${quien(f)}<td class="n">${tiempo(f.mejor)}</td><td class="n extra">${i ? '+' + num(f.mejor - t.filas[0].mejor, 3) : 'Líder'}</td><td class="n extra">${f.estable ? `${tiempo(f.estable.media)} <small>±${num(f.estable.desvio, 3)} s</small>` : '<small>Sin tramo estable</small>'}</td><td class="extra"><small>${f.vueltas}${f.pista == null ? '' : `, pista a ${f.pista} °C`}</small></td>`));
 }
@@ -50,7 +50,7 @@ function pinta() {
     ['Velocidad', `Tu mejor vuelta frente a la media de los tres más rápidos de esa misma tabla. Igualarla son 100 puntos, y cada 1 % son ${r.puntosPorCientoVelocidad} puntos.`],
     ['Estabilidad', `Tus ${r.vueltasSeguidas} vueltas limpias seguidas con menos diferencia entre ellas. La media tiene que estar a menos de un ${pct(r.margenPropio)} de tu mejor vuelta y de un ${pct(r.margenLider)} de la del líder.`],
     ['General', `${pct(r.pesoVelocidad)} velocidad y ${pct(1 - r.pesoVelocidad)} estabilidad. Cuenta la tabla donde mejor lo hayas hecho.`],
-    ['Coches y circuitos', `Vale cualquiera. Cada combinación tiene su tabla, con seco y mojado aparte, y puntúa si corren ${r.pilotosMinimos} pilotos o más.`],
+    ['Coches y circuitos', `Vale cualquiera. Cada combinación tiene su tabla, con seco y mojado aparte.${r.pilotosMinimos > 1 ? ` Puntúa si corren ${r.pilotosMinimos} pilotos o más.` : ' Basta un piloto para puntuar.'}`],
     ['Qué vueltas valen', 'Las que iRacing da por buenas, sin incidentes ni paso por boxes. Las que salen demasiado rápidas se revisan antes de contar.'],
     ['Equipos', `La media de los ${r.pilotosPorEquipo} mejores pilotos de cada equipo en la general.`],
   ].map(([t, d]) => `<dt-g><dt>${t}</dt><dd>${d}</dd></dt-g>`).join('').replaceAll('dt-g', 'div');
