@@ -14,22 +14,20 @@
  },
  "general": [
   {
-   "nombre": "Diego Rovina Blanco",
+   "nombre": "Alberto Calderon",
    "equipo": "Electric Motorsport",
-   "mejor": 137.1269,
-   "pista": 24,
-   "vueltas": 3,
+   "mejor": 123.4939,
+   "pista": 21,
+   "vueltas": 10,
    "estable": null,
-   "velocidad": 100,
+   "velocidad": 114.8,
    "estabilidad": 0,
-   "total": 60,
-   "tabla": "BMW M4 G82 GT4 EVO|Road America, Full Course|seco",
-   "coche": "BMW M4 G82 GT4 EVO",
-   "circuito": "Road America, Full Course",
+   "total": 68.9,
+   "tabla": "Lamborghini Temerario GT3|Circuit Paul Ricard, Grand Prix|seco",
+   "coche": "Lamborghini Temerario GT3",
+   "circuito": "Circuit Paul Ricard, Grand Prix",
    "mojado": false
-  }
- ],
- "rapidos": [
+  },
   {
    "nombre": "Diego Rovina Blanco",
    "equipo": "Electric Motorsport",
@@ -44,11 +42,145 @@
    "coche": "BMW M4 G82 GT4 EVO",
    "circuito": "Road America, Full Course",
    "mojado": false
+  },
+  {
+   "nombre": "Javier Enamorado",
+   "equipo": "Electric Motorsport",
+   "mejor": 121.9722,
+   "pista": 22,
+   "vueltas": 16,
+   "estable": null,
+   "velocidad": 100,
+   "estabilidad": 0,
+   "total": 60,
+   "tabla": "Ferrari 296 GT3|Road America, Full Course|seco",
+   "coche": "Ferrari 296 GT3",
+   "circuito": "Road America, Full Course",
+   "mojado": false
+  }
+ ],
+ "rapidos": [
+  {
+   "nombre": "Alberto Calderon",
+   "equipo": "Electric Motorsport",
+   "mejor": 123.4939,
+   "pista": 21,
+   "vueltas": 10,
+   "estable": null,
+   "velocidad": 114.8,
+   "estabilidad": 0,
+   "total": 68.9,
+   "tabla": "Lamborghini Temerario GT3|Circuit Paul Ricard, Grand Prix|seco",
+   "coche": "Lamborghini Temerario GT3",
+   "circuito": "Circuit Paul Ricard, Grand Prix",
+   "mojado": false
+  },
+  {
+   "nombre": "Diego Rovina Blanco",
+   "equipo": "Electric Motorsport",
+   "mejor": 137.1269,
+   "pista": 24,
+   "vueltas": 3,
+   "estable": null,
+   "velocidad": 100,
+   "estabilidad": 0,
+   "total": 60,
+   "tabla": "BMW M4 G82 GT4 EVO|Road America, Full Course|seco",
+   "coche": "BMW M4 G82 GT4 EVO",
+   "circuito": "Road America, Full Course",
+   "mojado": false
+  },
+  {
+   "nombre": "Javier Enamorado",
+   "equipo": "Electric Motorsport",
+   "mejor": 121.9722,
+   "pista": 22,
+   "vueltas": 16,
+   "estable": null,
+   "velocidad": 100,
+   "estabilidad": 0,
+   "total": 60,
+   "tabla": "Ferrari 296 GT3|Road America, Full Course|seco",
+   "coche": "Ferrari 296 GT3",
+   "circuito": "Road America, Full Course",
+   "mojado": false
   }
  ],
  "estables": [],
- "equipos": [],
+ "equipos": [
+  {
+   "equipo": "Electric Motorsport",
+   "puntos": 63,
+   "pilotos": [
+    "Alberto Calderon",
+    "Diego Rovina Blanco",
+    "Javier Enamorado"
+   ]
+  }
+ ],
  "tablas": [
+  {
+   "clave": "Lamborghini Temerario GT3|Circuit Paul Ricard, Grand Prix|seco",
+   "coche": "Lamborghini Temerario GT3",
+   "circuito": "Circuit Paul Ricard, Grand Prix",
+   "mojado": false,
+   "puntua": true,
+   "filas": [
+    {
+     "nombre": "Alberto Calderon",
+     "equipo": "Electric Motorsport",
+     "mejor": 123.4939,
+     "pista": 21,
+     "vueltas": 10,
+     "estable": null,
+     "velocidad": 114.8,
+     "estabilidad": 0,
+     "total": 68.9
+    },
+    {
+     "nombre": "Diego Rovina Blanco",
+     "equipo": "Electric Motorsport",
+     "mejor": 125.33,
+     "pista": 24,
+     "vueltas": 3,
+     "estable": null,
+     "velocidad": 85.2,
+     "estabilidad": 0,
+     "total": 51.1
+    }
+   ]
+  },
+  {
+   "clave": "Porsche 911 GT3 R (992)|Road America, Full Course|seco",
+   "coche": "Porsche 911 GT3 R (992)",
+   "circuito": "Road America, Full Course",
+   "mojado": false,
+   "puntua": true,
+   "filas": [
+    {
+     "nombre": "Alberto Calderon",
+     "equipo": "Electric Motorsport",
+     "mejor": 122.9331,
+     "pista": 22,
+     "vueltas": 22,
+     "estable": null,
+     "velocidad": 104.9,
+     "estabilidad": 0,
+     "total": 62.9
+    },
+    {
+     "nombre": "Diego Rovina Blanco",
+     "equipo": "Electric Motorsport",
+     "mejor": 123.5427,
+     "pista": 23,
+     "vueltas": 21,
+     "estable": null,
+     "velocidad": 95.1,
+     "estabilidad": 0,
+     "total": 57.1
+    }
+   ]
+  },
   {
    "clave": "BMW M4 G82 GT4 EVO|Road America, Full Course|seco",
    "coche": "BMW M4 G82 GT4 EVO",
@@ -70,18 +202,18 @@
    ]
   },
   {
-   "clave": "Lamborghini Temerario GT3|Circuit Paul Ricard, Grand Prix|seco",
-   "coche": "Lamborghini Temerario GT3",
-   "circuito": "Circuit Paul Ricard, Grand Prix",
+   "clave": "Ferrari 296 GT3|Road America, Full Course|seco",
+   "coche": "Ferrari 296 GT3",
+   "circuito": "Road America, Full Course",
    "mojado": false,
    "puntua": true,
    "filas": [
     {
-     "nombre": "Diego Rovina Blanco",
+     "nombre": "Javier Enamorado",
      "equipo": "Electric Motorsport",
-     "mejor": 125.33,
-     "pista": 24,
-     "vueltas": 2,
+     "mejor": 121.9722,
+     "pista": 22,
+     "vueltas": 16,
      "estable": null,
      "velocidad": 100,
      "estabilidad": 0,
@@ -91,8 +223,8 @@
   }
  ],
  "vueltas": {
-  "cuentan": 5,
-  "descartadas": 3,
+  "cuentan": 75,
+  "descartadas": 36,
   "revision": 0
  },
  "cerrada": false
