@@ -1,0 +1,983 @@
+{
+ "actualizado": "2026-12-27",
+ "carreras": [
+  {
+   "id": "2026-12-26-gt-endurance-road-america",
+   "carrera": "GT Endurance: Road America",
+   "tipo": "GT Endurance",
+   "circuito": "Road America",
+   "horas": 3,
+   "clases": [
+    "GT3"
+   ],
+   "licencia": "D 4.0",
+   "pilotosMinimo": 1,
+   "horasConfirmadas": true,
+   "salidas": [
+    {
+     "utc": "2026-12-26T09:00Z",
+     "texto": "sáb 10:00"
+    },
+    {
+     "utc": "2026-12-26T19:00Z",
+     "texto": "sáb 20:00"
+    },
+    {
+     "utc": "2026-12-27T17:00Z",
+     "texto": "dom 18:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-02-imsa-endurance-motegi",
+   "carrera": "IMSA Endurance: Motegi",
+   "tipo": "IMSA Endurance",
+   "circuito": "Motegi",
+   "horas": 2.67,
+   "clases": [
+    "GTP",
+    "LMP2",
+    "GT3"
+   ],
+   "licencia": "C 4.0",
+   "pilotosMinimo": 1,
+   "horasConfirmadas": true,
+   "salidas": [
+    {
+     "utc": "2027-01-02T02:00Z",
+     "texto": "sáb 03:00 (noche del vie)"
+    },
+    {
+     "utc": "2027-01-02T07:00Z",
+     "texto": "sáb 08:00"
+    },
+    {
+     "utc": "2027-01-02T18:00Z",
+     "texto": "sáb 19:00"
+    },
+    {
+     "utc": "2027-01-03T14:00Z",
+     "texto": "dom 15:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-02-gt-endurance-paul-ricard",
+   "carrera": "GT Endurance: Paul Ricard",
+   "tipo": "GT Endurance",
+   "circuito": "Paul Ricard",
+   "horas": 3,
+   "clases": [
+    "GT3"
+   ],
+   "licencia": "D 4.0",
+   "pilotosMinimo": 1,
+   "horasConfirmadas": true,
+   "salidas": [
+    {
+     "utc": "2027-01-02T09:00Z",
+     "texto": "sáb 10:00"
+    },
+    {
+     "utc": "2027-01-02T19:00Z",
+     "texto": "sáb 20:00"
+    },
+    {
+     "utc": "2027-01-03T17:00Z",
+     "texto": "dom 18:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-09-global-endurance-canadian-tire-mosport-",
+   "carrera": "Global Endurance: Canadian Tire (Mosport)",
+   "tipo": "Global Endurance",
+   "circuito": "Canadian Tire (Mosport)",
+   "horas": 6,
+   "clases": [
+    "GTP",
+    "LMP2",
+    "GT3"
+   ],
+   "licencia": "C 4.0",
+   "pilotosMinimo": 2,
+   "horasConfirmadas": true,
+   "salidas": [
+    {
+     "utc": "2027-01-09T07:00Z",
+     "texto": "sáb 08:00"
+    },
+    {
+     "utc": "2027-01-09T18:00Z",
+     "texto": "sáb 19:00"
+    },
+    {
+     "utc": "2027-01-10T14:00Z",
+     "texto": "dom 15:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-09-gt-endurance-watkins-glen",
+   "carrera": "GT Endurance: Watkins Glen",
+   "tipo": "GT Endurance",
+   "circuito": "Watkins Glen",
+   "horas": 3,
+   "clases": [
+    "GT3"
+   ],
+   "licencia": "D 4.0",
+   "pilotosMinimo": 1,
+   "horasConfirmadas": true,
+   "salidas": [
+    {
+     "utc": "2027-01-09T09:00Z",
+     "texto": "sáb 10:00"
+    },
+    {
+     "utc": "2027-01-09T19:00Z",
+     "texto": "sáb 20:00"
+    },
+    {
+     "utc": "2027-01-10T17:00Z",
+     "texto": "dom 18:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-16-imsa-endurance-daytona",
+   "carrera": "IMSA Endurance: Daytona",
+   "tipo": "IMSA Endurance",
+   "circuito": "Daytona",
+   "horas": 2.67,
+   "clases": [
+    "GTP",
+    "LMP2",
+    "GT3"
+   ],
+   "licencia": "C 4.0",
+   "pilotosMinimo": 1,
+   "horasConfirmadas": true,
+   "salidas": [
+    {
+     "utc": "2027-01-16T02:00Z",
+     "texto": "sáb 03:00 (noche del vie)"
+    },
+    {
+     "utc": "2027-01-16T07:00Z",
+     "texto": "sáb 08:00"
+    },
+    {
+     "utc": "2027-01-16T18:00Z",
+     "texto": "sáb 19:00"
+    },
+    {
+     "utc": "2027-01-17T14:00Z",
+     "texto": "dom 15:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-16-gt-endurance-nürburgring-gp",
+   "carrera": "GT Endurance: Nürburgring GP",
+   "tipo": "GT Endurance",
+   "circuito": "Nürburgring GP",
+   "horas": 3,
+   "clases": [
+    "GT3"
+   ],
+   "licencia": "D 4.0",
+   "pilotosMinimo": 1,
+   "horasConfirmadas": true,
+   "salidas": [
+    {
+     "utc": "2027-01-16T09:00Z",
+     "texto": "sáb 10:00"
+    },
+    {
+     "utc": "2027-01-16T19:00Z",
+     "texto": "sáb 20:00"
+    },
+    {
+     "utc": "2027-01-17T17:00Z",
+     "texto": "dom 18:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-23-daytona-24",
+   "carrera": "Daytona 24",
+   "tipo": "Evento especial",
+   "circuito": "Daytona",
+   "horas": 24,
+   "clases": [
+    "GTP",
+    "LMP2",
+    "GT3"
+   ],
+   "licencia": "C, o D 4.0",
+   "pilotosMinimo": 2,
+   "horasConfirmadas": false,
+   "salidas": [
+    {
+     "utc": "2027-01-22T22:00Z",
+     "texto": "vie 23:00"
+    },
+    {
+     "utc": "2027-01-23T07:00Z",
+     "texto": "sáb 08:00"
+    },
+    {
+     "utc": "2027-01-23T12:00Z",
+     "texto": "sáb 13:00"
+    },
+    {
+     "utc": "2027-01-23T16:00Z",
+     "texto": "sáb 17:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-23-global-endurance-aragón",
+   "carrera": "Global Endurance: Aragón",
+   "tipo": "Global Endurance",
+   "circuito": "Aragón",
+   "horas": 6,
+   "clases": [
+    "GTP",
+    "LMP2",
+    "GT3"
+   ],
+   "licencia": "C 4.0",
+   "pilotosMinimo": 2,
+   "horasConfirmadas": true,
+   "salidas": [
+    {
+     "utc": "2027-01-23T07:00Z",
+     "texto": "sáb 08:00"
+    },
+    {
+     "utc": "2027-01-23T18:00Z",
+     "texto": "sáb 19:00"
+    },
+    {
+     "utc": "2027-01-24T14:00Z",
+     "texto": "dom 15:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-23-gt-endurance-daytona",
+   "carrera": "GT Endurance: Daytona",
+   "tipo": "GT Endurance",
+   "circuito": "Daytona",
+   "horas": 3,
+   "clases": [
+    "GT3"
+   ],
+   "licencia": "D 4.0",
+   "pilotosMinimo": 1,
+   "horasConfirmadas": true,
+   "salidas": [
+    {
+     "utc": "2027-01-23T09:00Z",
+     "texto": "sáb 10:00"
+    },
+    {
+     "utc": "2027-01-23T19:00Z",
+     "texto": "sáb 20:00"
+    },
+    {
+     "utc": "2027-01-24T17:00Z",
+     "texto": "dom 18:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-30-imsa-endurance-hockenheim",
+   "carrera": "IMSA Endurance: Hockenheim",
+   "tipo": "IMSA Endurance",
+   "circuito": "Hockenheim",
+   "horas": 2.67,
+   "clases": [
+    "GTP",
+    "LMP2",
+    "GT3"
+   ],
+   "licencia": "C 4.0",
+   "pilotosMinimo": 1,
+   "horasConfirmadas": true,
+   "salidas": [
+    {
+     "utc": "2027-01-30T02:00Z",
+     "texto": "sáb 03:00 (noche del vie)"
+    },
+    {
+     "utc": "2027-01-30T07:00Z",
+     "texto": "sáb 08:00"
+    },
+    {
+     "utc": "2027-01-30T18:00Z",
+     "texto": "sáb 19:00"
+    },
+    {
+     "utc": "2027-01-31T14:00Z",
+     "texto": "dom 15:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-30-gt-endurance-silverstone",
+   "carrera": "GT Endurance: Silverstone",
+   "tipo": "GT Endurance",
+   "circuito": "Silverstone",
+   "horas": 3,
+   "clases": [
+    "GT3"
+   ],
+   "licencia": "D 4.0",
+   "pilotosMinimo": 1,
+   "horasConfirmadas": true,
+   "salidas": [
+    {
+     "utc": "2027-01-30T09:00Z",
+     "texto": "sáb 10:00"
+    },
+    {
+     "utc": "2027-01-30T19:00Z",
+     "texto": "sáb 20:00"
+    },
+    {
+     "utc": "2027-01-31T17:00Z",
+     "texto": "dom 18:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-02-06-global-endurance-imola",
+   "carrera": "Global Endurance: Imola",
+   "tipo": "Global Endurance",
+   "circuito": "Imola",
+   "horas": 6,
+   "clases": [
+    "GTP",
+    "LMP2",
+    "GT3"
+   ],
+   "licencia": "C 4.0",
+   "pilotosMinimo": 2,
+   "horasConfirmadas": true,
+   "salidas": [
+    {
+     "utc": "2027-02-06T07:00Z",
+     "texto": "sáb 08:00"
+    },
+    {
+     "utc": "2027-02-06T18:00Z",
+     "texto": "sáb 19:00"
+    },
+    {
+     "utc": "2027-02-07T14:00Z",
+     "texto": "dom 15:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-02-06-gt-endurance-spa",
+   "carrera": "GT Endurance: Spa",
+   "tipo": "GT Endurance",
+   "circuito": "Spa",
+   "horas": 3,
+   "clases": [
+    "GT3"
+   ],
+   "licencia": "D 4.0",
+   "pilotosMinimo": 1,
+   "horasConfirmadas": true,
+   "salidas": [
+    {
+     "utc": "2027-02-06T09:00Z",
+     "texto": "sáb 10:00"
+    },
+    {
+     "utc": "2027-02-06T19:00Z",
+     "texto": "sáb 20:00"
+    },
+    {
+     "utc": "2027-02-07T17:00Z",
+     "texto": "dom 18:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-02-13-imsa-endurance-mugello",
+   "carrera": "IMSA Endurance: Mugello",
+   "tipo": "IMSA Endurance",
+   "circuito": "Mugello",
+   "horas": 2.67,
+   "clases": [
+    "GTP",
+    "LMP2",
+    "GT3"
+   ],
+   "licencia": "C 4.0",
+   "pilotosMinimo": 1,
+   "horasConfirmadas": true,
+   "salidas": [
+    {
+     "utc": "2027-02-13T02:00Z",
+     "texto": "sáb 03:00 (noche del vie)"
+    },
+    {
+     "utc": "2027-02-13T07:00Z",
+     "texto": "sáb 08:00"
+    },
+    {
+     "utc": "2027-02-13T18:00Z",
+     "texto": "sáb 19:00"
+    },
+    {
+     "utc": "2027-02-14T14:00Z",
+     "texto": "dom 15:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-02-13-gt-endurance-st-petersburg",
+   "carrera": "GT Endurance: St. Petersburg",
+   "tipo": "GT Endurance",
+   "circuito": "St. Petersburg",
+   "horas": 3,
+   "clases": [
+    "GT3"
+   ],
+   "licencia": "D 4.0",
+   "pilotosMinimo": 1,
+   "horasConfirmadas": true,
+   "salidas": [
+    {
+     "utc": "2027-02-13T09:00Z",
+     "texto": "sáb 10:00"
+    },
+    {
+     "utc": "2027-02-13T19:00Z",
+     "texto": "sáb 20:00"
+    },
+    {
+     "utc": "2027-02-14T17:00Z",
+     "texto": "dom 18:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-02-20-global-endurance-interlagos",
+   "carrera": "Global Endurance: Interlagos",
+   "tipo": "Global Endurance",
+   "circuito": "Interlagos",
+   "horas": 6,
+   "clases": [
+    "GTP",
+    "LMP2",
+    "GT3"
+   ],
+   "licencia": "C 4.0",
+   "pilotosMinimo": 2,
+   "horasConfirmadas": true,
+   "salidas": [
+    {
+     "utc": "2027-02-20T07:00Z",
+     "texto": "sáb 08:00"
+    },
+    {
+     "utc": "2027-02-20T18:00Z",
+     "texto": "sáb 19:00"
+    },
+    {
+     "utc": "2027-02-21T14:00Z",
+     "texto": "dom 15:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-02-20-gt-endurance-red-bull-ring",
+   "carrera": "GT Endurance: Red Bull Ring",
+   "tipo": "GT Endurance",
+   "circuito": "Red Bull Ring",
+   "horas": 3,
+   "clases": [
+    "GT3"
+   ],
+   "licencia": "D 4.0",
+   "pilotosMinimo": 1,
+   "horasConfirmadas": true,
+   "salidas": [
+    {
+     "utc": "2027-02-20T09:00Z",
+     "texto": "sáb 10:00"
+    },
+    {
+     "utc": "2027-02-20T19:00Z",
+     "texto": "sáb 20:00"
+    },
+    {
+     "utc": "2027-02-21T17:00Z",
+     "texto": "dom 18:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-02-27-bathurst-12",
+   "carrera": "Bathurst 12",
+   "tipo": "Evento especial",
+   "circuito": "Bathurst",
+   "horas": 12,
+   "clases": [
+    "GT3"
+   ],
+   "licencia": "C, o D 4.0",
+   "pilotosMinimo": 2,
+   "horasConfirmadas": false,
+   "salidas": [
+    {
+     "utc": "2027-02-26T22:00Z",
+     "texto": "vie 23:00"
+    },
+    {
+     "utc": "2027-02-27T07:00Z",
+     "texto": "sáb 08:00"
+    },
+    {
+     "utc": "2027-02-27T12:00Z",
+     "texto": "sáb 13:00"
+    },
+    {
+     "utc": "2027-02-27T16:00Z",
+     "texto": "sáb 17:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-02-27-imsa-endurance-road-america",
+   "carrera": "IMSA Endurance: Road America",
+   "tipo": "IMSA Endurance",
+   "circuito": "Road America",
+   "horas": 2.67,
+   "clases": [
+    "GTP",
+    "LMP2",
+    "GT3"
+   ],
+   "licencia": "C 4.0",
+   "pilotosMinimo": 1,
+   "horasConfirmadas": true,
+   "salidas": [
+    {
+     "utc": "2027-02-27T02:00Z",
+     "texto": "sáb 03:00 (noche del vie)"
+    },
+    {
+     "utc": "2027-02-27T07:00Z",
+     "texto": "sáb 08:00"
+    },
+    {
+     "utc": "2027-02-27T18:00Z",
+     "texto": "sáb 19:00"
+    },
+    {
+     "utc": "2027-02-28T14:00Z",
+     "texto": "dom 15:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-02-27-gt-endurance-bathurst",
+   "carrera": "GT Endurance: Bathurst",
+   "tipo": "GT Endurance",
+   "circuito": "Bathurst",
+   "horas": 3,
+   "clases": [
+    "GT3"
+   ],
+   "licencia": "D 4.0",
+   "pilotosMinimo": 1,
+   "horasConfirmadas": true,
+   "salidas": [
+    {
+     "utc": "2027-02-27T09:00Z",
+     "texto": "sáb 10:00"
+    },
+    {
+     "utc": "2027-02-27T19:00Z",
+     "texto": "sáb 20:00"
+    },
+    {
+     "utc": "2027-02-28T17:00Z",
+     "texto": "dom 18:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-03-06-global-endurance-spa",
+   "carrera": "Global Endurance: Spa",
+   "tipo": "Global Endurance",
+   "circuito": "Spa",
+   "horas": 6,
+   "clases": [
+    "GTP",
+    "LMP2",
+    "GT3"
+   ],
+   "licencia": "C 4.0",
+   "pilotosMinimo": 2,
+   "horasConfirmadas": true,
+   "salidas": [
+    {
+     "utc": "2027-03-06T07:00Z",
+     "texto": "sáb 08:00"
+    },
+    {
+     "utc": "2027-03-06T18:00Z",
+     "texto": "sáb 19:00"
+    },
+    {
+     "utc": "2027-03-07T14:00Z",
+     "texto": "dom 15:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-03-06-gt-endurance-le-mans",
+   "carrera": "GT Endurance: Le Mans",
+   "tipo": "GT Endurance",
+   "circuito": "Le Mans",
+   "horas": 3,
+   "clases": [
+    "GT3"
+   ],
+   "licencia": "D 4.0",
+   "pilotosMinimo": 1,
+   "horasConfirmadas": true,
+   "salidas": [
+    {
+     "utc": "2027-03-06T09:00Z",
+     "texto": "sáb 10:00"
+    },
+    {
+     "utc": "2027-03-06T19:00Z",
+     "texto": "sáb 20:00"
+    },
+    {
+     "utc": "2027-03-07T17:00Z",
+     "texto": "dom 18:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-03-27-sebring-12",
+   "carrera": "Sebring 12",
+   "tipo": "Evento especial",
+   "circuito": "Sebring",
+   "horas": 12,
+   "clases": [
+    "GTP",
+    "LMP2",
+    "GT3"
+   ],
+   "licencia": "C, o D 4.0",
+   "pilotosMinimo": 2,
+   "horasConfirmadas": false,
+   "salidas": [
+    {
+     "utc": "2027-03-26T22:00Z",
+     "texto": "vie 23:00"
+    },
+    {
+     "utc": "2027-03-27T07:00Z",
+     "texto": "sáb 08:00"
+    },
+    {
+     "utc": "2027-03-27T12:00Z",
+     "texto": "sáb 13:00"
+    },
+    {
+     "utc": "2027-03-27T16:00Z",
+     "texto": "sáb 17:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-05-01-texas-8-hour",
+   "carrera": "Texas 8 Hour",
+   "tipo": "Evento especial",
+   "circuito": "COTA",
+   "horas": 8,
+   "clases": [
+    "GT3"
+   ],
+   "licencia": "C, o D 4.0",
+   "pilotosMinimo": 2,
+   "horasConfirmadas": false,
+   "salidas": [
+    {
+     "utc": "2027-04-30T22:00Z",
+     "texto": "sáb 00:00 (noche del vie)"
+    },
+    {
+     "utc": "2027-05-01T07:00Z",
+     "texto": "sáb 09:00"
+    },
+    {
+     "utc": "2027-05-01T12:00Z",
+     "texto": "sáb 14:00"
+    },
+    {
+     "utc": "2027-05-01T16:00Z",
+     "texto": "sáb 18:00"
+    },
+    {
+     "utc": "2027-05-02T00:00Z",
+     "texto": "dom 02:00 (noche del sáb)"
+    }
+   ]
+  },
+  {
+   "id": "2027-05-08-nürburgring-24",
+   "carrera": "Nürburgring 24",
+   "tipo": "Evento especial",
+   "circuito": "Nürburgring 24h",
+   "horas": 24,
+   "clases": [
+    "GT3"
+   ],
+   "licencia": "C, o D 4.0",
+   "pilotosMinimo": 2,
+   "horasConfirmadas": false,
+   "salidas": [
+    {
+     "utc": "2027-05-07T22:00Z",
+     "texto": "sáb 00:00 (noche del vie)"
+    },
+    {
+     "utc": "2027-05-08T07:00Z",
+     "texto": "sáb 09:00"
+    },
+    {
+     "utc": "2027-05-08T12:00Z",
+     "texto": "sáb 14:00"
+    },
+    {
+     "utc": "2027-05-08T16:00Z",
+     "texto": "sáb 18:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-06-19-watkins-glen-6-hour",
+   "carrera": "Watkins Glen 6 Hour",
+   "tipo": "Evento especial",
+   "circuito": "Watkins Glen",
+   "horas": 6,
+   "clases": [
+    "GTP",
+    "LMP2",
+    "GT3"
+   ],
+   "licencia": "C, o D 4.0",
+   "pilotosMinimo": 2,
+   "horasConfirmadas": false,
+   "salidas": [
+    {
+     "utc": "2027-06-18T22:00Z",
+     "texto": "sáb 00:00 (noche del vie)"
+    },
+    {
+     "utc": "2027-06-19T07:00Z",
+     "texto": "sáb 09:00"
+    },
+    {
+     "utc": "2027-06-19T12:00Z",
+     "texto": "sáb 14:00"
+    },
+    {
+     "utc": "2027-06-19T16:00Z",
+     "texto": "sáb 18:00"
+    },
+    {
+     "utc": "2027-06-20T00:00Z",
+     "texto": "dom 02:00 (noche del sáb)"
+    }
+   ]
+  },
+  {
+   "id": "2027-07-10-spa-24",
+   "carrera": "Spa 24",
+   "tipo": "Evento especial",
+   "circuito": "Spa",
+   "horas": 24,
+   "clases": [
+    "GT3"
+   ],
+   "licencia": "C, o D 4.0",
+   "pilotosMinimo": 2,
+   "horasConfirmadas": false,
+   "salidas": [
+    {
+     "utc": "2027-07-09T22:00Z",
+     "texto": "sáb 00:00 (noche del vie)"
+    },
+    {
+     "utc": "2027-07-10T07:00Z",
+     "texto": "sáb 09:00"
+    },
+    {
+     "utc": "2027-07-10T12:00Z",
+     "texto": "sáb 14:00"
+    },
+    {
+     "utc": "2027-07-10T16:00Z",
+     "texto": "sáb 18:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-07-31-6-hours-of-road-america",
+   "carrera": "6 Hours of Road America",
+   "tipo": "Evento especial",
+   "circuito": "Road America",
+   "horas": 6,
+   "clases": [
+    "GTP",
+    "LMP2",
+    "GT3"
+   ],
+   "licencia": "C, o D 4.0",
+   "pilotosMinimo": 2,
+   "horasConfirmadas": false,
+   "salidas": [
+    {
+     "utc": "2027-07-30T22:00Z",
+     "texto": "sáb 00:00 (noche del vie)"
+    },
+    {
+     "utc": "2027-07-31T07:00Z",
+     "texto": "sáb 09:00"
+    },
+    {
+     "utc": "2027-07-31T12:00Z",
+     "texto": "sáb 14:00"
+    },
+    {
+     "utc": "2027-07-31T16:00Z",
+     "texto": "sáb 18:00"
+    },
+    {
+     "utc": "2027-08-01T00:00Z",
+     "texto": "dom 02:00 (noche del sáb)"
+    }
+   ]
+  },
+  {
+   "id": "2027-08-28-suzuka-1000-km",
+   "carrera": "Suzuka 1000 km",
+   "tipo": "Evento especial",
+   "circuito": "Suzuka",
+   "horas": 6,
+   "clases": [
+    "GT3"
+   ],
+   "licencia": "C, o D 4.0",
+   "pilotosMinimo": 2,
+   "horasConfirmadas": false,
+   "salidas": [
+    {
+     "utc": "2027-08-27T22:00Z",
+     "texto": "sáb 00:00 (noche del vie)"
+    },
+    {
+     "utc": "2027-08-28T07:00Z",
+     "texto": "sáb 09:00"
+    },
+    {
+     "utc": "2027-08-28T12:00Z",
+     "texto": "sáb 14:00"
+    },
+    {
+     "utc": "2027-08-28T16:00Z",
+     "texto": "sáb 18:00"
+    },
+    {
+     "utc": "2027-08-29T00:00Z",
+     "texto": "dom 02:00 (noche del sáb)"
+    }
+   ]
+  },
+  {
+   "id": "2027-09-18-silverstone-24",
+   "carrera": "Silverstone 24",
+   "tipo": "Evento especial",
+   "circuito": "Silverstone",
+   "horas": 24,
+   "clases": [
+    "GT3"
+   ],
+   "licencia": "C, o D 4.0",
+   "pilotosMinimo": 2,
+   "horasConfirmadas": false,
+   "salidas": [
+    {
+     "utc": "2027-09-17T22:00Z",
+     "texto": "sáb 00:00 (noche del vie)"
+    },
+    {
+     "utc": "2027-09-18T07:00Z",
+     "texto": "sáb 09:00"
+    },
+    {
+     "utc": "2027-09-18T12:00Z",
+     "texto": "sáb 14:00"
+    },
+    {
+     "utc": "2027-09-18T16:00Z",
+     "texto": "sáb 18:00"
+    }
+   ]
+  },
+  {
+   "id": "2027-10-02-petit-le-mans",
+   "carrera": "Petit Le Mans",
+   "tipo": "Evento especial",
+   "circuito": "Road Atlanta",
+   "horas": 10,
+   "clases": [
+    "GTP",
+    "LMP2",
+    "GT3"
+   ],
+   "licencia": "C, o D 4.0",
+   "pilotosMinimo": 2,
+   "horasConfirmadas": false,
+   "salidas": [
+    {
+     "utc": "2027-10-01T22:00Z",
+     "texto": "sáb 00:00 (noche del vie)"
+    },
+    {
+     "utc": "2027-10-02T07:00Z",
+     "texto": "sáb 09:00"
+    },
+    {
+     "utc": "2027-10-02T12:00Z",
+     "texto": "sáb 14:00"
+    },
+    {
+     "utc": "2027-10-02T16:00Z",
+     "texto": "sáb 18:00"
+    },
+    {
+     "utc": "2027-10-03T00:00Z",
+     "texto": "dom 02:00 (noche del sáb)"
+    }
+   ]
+  }
+ ]
+}
