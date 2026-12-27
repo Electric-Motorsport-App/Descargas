@@ -68,11 +68,31 @@
      "total": 60
     }
    ]
+  },
+  {
+   "clave": "Lamborghini Temerario GT3|Circuit Paul Ricard, Grand Prix|seco",
+   "coche": "Lamborghini Temerario GT3",
+   "circuito": "Circuit Paul Ricard, Grand Prix",
+   "mojado": false,
+   "puntua": true,
+   "filas": [
+    {
+     "nombre": "Diego Rovina Blanco",
+     "equipo": "Electric Motorsport",
+     "mejor": 125.33,
+     "pista": 24,
+     "vueltas": 2,
+     "estable": null,
+     "velocidad": 100,
+     "estabilidad": 0,
+     "total": 60
+    }
+   ]
   }
  ],
  "vueltas": {
-  "cuentan": 3,
-  "descartadas": 0,
+  "cuentan": 5,
+  "descartadas": 3,
   "revision": 0
  },
  "cerrada": false
