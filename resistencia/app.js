@@ -79,13 +79,14 @@ const stamp=t=>{const [a,b='']=t.replace(/Z$/,'').split('.');return a+'.'+b.padE
 const isObj=e=>e!==null&&typeof e==='object'&&!Array.isArray(e),str=(e,k)=>isObj(e)&&typeof e[k]==='string'?e[k]:'',int=(e,k)=>isObj(e)&&Number.isInteger(e[k])&&Math.abs(e[k])<2**31?e[k]:null,num=(e,k)=>int(e,k)??0,
  arr=(e,k)=>isObj(e)&&Array.isArray(e[k])?e[k]:[],hrs=(e,k)=>[...new Set(arr(e,k).filter(Number.isInteger).slice(0,200))],txts=(e,k)=>arr(e,k).filter(x=>typeof x==='string').slice(0,5),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),
  clean=n=>{n=n.replace(/[\p{C}\s]+/gu,' ').trim();return n?n.slice(0,40):'Sin nombre'},plainT=t=>t.toLowerCase().replace(/[áàâä]/g,'a').replace(/[éèêë]/g,'e').replace(/[íìîï]/g,'i').replace(/[óòôö]/g,'o').replace(/[úùûü]/g,'u');
+const order=e=>(e.at||'9')+e.id;      // lo que aún no ha salido es lo más nuevo
 const scored=k=>k.startsWith('resultado/')||k.startsWith('parcial/'),when=e=>{const t=Date.parse(str(e.v,'cuando'));return t?whole(t):e.at};
 
 function racesOf(cal){const l=[];for(const c of arr(cal,'carreras')){const slots=arr(c,'salidas').map(s=>Date.parse(str(s,'utc'))).sort((a,b)=>a-b),minutes=Math.round(c.horas*60),classes=txts(c,'clases');
  if(!slots.length||slots.some(isNaN)||!classes.length||!(minutes>=30&&minutes<=2880))continue;
  l.push({id:str(c,'id'),name:str(c,'carrera'),minutes,classes,minDrivers:clamp(int(c,'pilotosMinimo')??1,1,16),slots,special:str(c,'tipo')==='Evento especial',tracks:txts(c,'pista').length?txts(c,'pista'):[str(c,'circuito')]})}
  return l}
-const fixOf=(e,r)=>{const slot=Date.parse(str(e,'salida')),c=str(e,'clase'),d=int(e,'retraso'),st=arr(e,'relevos').map(x=>({driver:str(x,'p'),minutes:num(x,'min')})).filter(x=>x.minutes>0&&x.minutes<=2880).slice(0,100);
+const fixOf=(e,r,same)=>{const slot=Date.parse(str(e,'salida')),c=str(e,'clase'),d=int(e,'retraso'),st=arr(e,'relevos').map(x=>({driver:same[str(x,'p')]||str(x,'p'),minutes:num(x,'min')})).filter(x=>x.minutes>0&&x.minutes<=2880).slice(0,100);
  return {class:r.classes.includes(c)?c:null,slot:r.slots.includes(slot)?slot:null,delay:d!==null&&d>=0&&d<=300?d:null,stints:st.length?st:null}};
 const score=(mine,kind,t)=>{const x=mine.find(([k])=>k.startsWith(kind)&&k.endsWith('/'+t)),v=x?.[1].v,place=int(v,'puesto');if(!v||!(place>0&&place<1000))return null;const n=k=>clamp(num(v,k),0,1e5);
  return {final:kind==='resultado/',place,of:n('de'),overall:n('general'),total:n('total'),class:clean(str(v,'clase')),car:str(v,'coche')?clean(str(v,'coche')):'',laps:n('vueltas'),incidents:n('incidentes'),session:v.sesion>0?v.sesion:0,byHand:int(v,'mano')===1,started:int(v,'empieza')===1,at:when(x[1])}};
@@ -134,14 +135,18 @@ class Equipo{
    this.error=''}
   catch(e){console.warn(e);this.error='Sin conexión con el equipo. Lo que cambies se envía al volver internet'}
   finally{this.busy=false}}
- pilots(){return Object.entries(this.s.datos).filter(([k,e])=>k.startsWith('piloto/')&&e.v).map(([k,e])=>({id:k.slice(7),name:clean(str(e.v,'nombre')),rating:clamp(num(e.v,'irating'),0,15000)})).sort((a,b)=>ord(a.name.toUpperCase(),b.name.toUpperCase()))}
+ // Cada persona una vez, aunque use dos ordenadores: igual que People en Crew.cs.
+ pilots(){const g=new Map(),long=l=>l.reduce((a,x)=>plainT(x.name).length>plainT(a.name).length?x:a);
+  for(const [k,e] of Object.entries(this.s.datos))if(k.startsWith('piloto/')&&e.v){const id=k.slice(7),name=clean(str(e.v,'nombre')),key=name==='Sin nombre'?id+'?':plainT(name);g.has(key)||g.set(key,[]);g.get(key).push({id,e,name})}
+  for(const k of [...g.keys()].filter(k=>!k.includes(' '))){const full=[...g.keys()].filter(x=>x.startsWith(k+' '));if(full.length===1){g.get(full[0]).push(...g.get(k));g.delete(k)}}
+  return [...g.values()].map(l=>{const ids=l.map(x=>x.id).sort(),last=[...l].sort((a,b)=>ord(order(b.e),order(a.e)));return {id:ids[0],ids,name:long(last).name,rating:last.map(x=>clamp(num(x.e.v,'irating'),0,15000)).find(x=>x>0)||0}}).sort((a,b)=>ord(a.name.toUpperCase(),b.name.toUpperCase())||ord(a.id,b.id))}
  view(cal){
-  const all=Object.entries(this.s.datos),pilots=this.pilots(),P=Object.fromEntries(pilots.map(p=>[p.id,p]));
+  const all=Object.entries(this.s.datos),pilots=this.pilots(),P=Object.fromEntries(pilots.map(p=>[p.id,p])),same=Object.fromEntries(pilots.flatMap(p=>p.ids.map(i=>[i,p.id])));
   if(this.plans.rev!==this.rev||this.plans.cal!==cal){const races={};
-   for(const r of racesOf(cal)){const mine=all.filter(([k])=>{const p=k.split('/');return p.length===3&&p[1]===r.id});if(!mine.length)continue;const last=k=>k.split('/')[2];
-    const votes=mine.filter(([k,e])=>k.startsWith('voto/')&&e.v&&P[last(k)]).map(([k,e])=>({id:last(k),v:e.v})).sort((a,b)=>ord(P[a.id].name.toUpperCase(),P[b.id].name.toUpperCase())||ord(a.id,b.id));
+   for(const r of racesOf(cal)){const mine=all.filter(([k])=>{const p=k.split('/');return p.length===3&&p[1]===r.id});if(!mine.length)continue;const last=k=>k.split('/')[2],newest=kind=>{const m={};for(const [k,e] of mine)if(k.startsWith(kind)){const id=same[last(k)]||last(k);if(!m[id]||order(e)>order(m[id]))m[id]=e}return Object.entries(m)};
+    const votes=newest('voto/').filter(([id,e])=>e.v&&P[id]).map(([id,e])=>({id,v:e.v})).sort((a,b)=>ord(P[a.id].name.toUpperCase(),P[b.id].name.toUpperCase())||ord(a.id,b.id));
     const going=votes.filter(x=>str(x.v,'va')==='si').map(x=>{const c=txts(x.v,'clases').filter(y=>r.classes.includes(y));return {...P[x.id],classes:c.length?c:r.classes,no:new Set(hrs(x.v,'no')),yes:new Set(hrs(x.v,'pref'))}});
-    const seats=Object.fromEntries(mine.filter(([k])=>k.startsWith('sitio/')).map(([k,e])=>[last(k),str(e.v,'equipo')])),fixes=Object.fromEntries(mine.filter(([k])=>k.startsWith('equipo/')).map(([k,e])=>[last(k),fixOf(e.v,r)]));
+    const seats=Object.fromEntries(newest('sitio/').map(([id,e])=>[id,str(e.v,'equipo')])),fixes=Object.fromEntries(mine.filter(([k])=>k.startsWith('equipo/')).map(([k,e])=>[last(k),fixOf(e.v,r,same)]));
     // Lo último que se tocó, no la hora de ahora: así no cambia solo cuando pasa una salida.
     const since=mine.filter(([k])=>!scored(k)).map(([,e])=>e.at||stamp(whole(Date.now()))).sort().at(-1)||'2026-01-01T00:00:00Z';
     races[r.id]={votes:votes.map(x=>({id:x.id,va:str(x.v,'va'),clases:txts(x.v,'clases'),no:hrs(x.v,'no'),pref:hrs(x.v,'pref')})),seats,minutes:r.minutes,fixes:Object.fromEntries(Object.entries(fixes).map(([t,x])=>[t,{clase:x.class!==null,salida:x.slot!==null,retraso:x.delay!==null,relevos:x.stints!==null}])),plan:reparte(r,going,seats,fixes,Date.parse(since)),results:scores(mine)}}
@@ -149,7 +154,7 @@ class Equipo{
    const others=[...by(all.filter(([k,e])=>scored(k)&&e.v&&k.split('/')[1].startsWith('libre-')))].map(([id,l])=>{const v=l[0][1].v,track=clean(str(v,'pista')),name=clean(str(v,'nombre'));return {id,name:name==='Sin nombre'?track:name,track,minutes:clamp(num(v,'min'),0,2880),at:l.map(x=>when(x[1])).sort().at(-1),results:scores(l)}}).filter(x=>Object.keys(x.results).length).sort((a,b)=>ord(b.at,a.at));
    const rooms=Object.fromEntries([...by(all.filter(([k,e])=>k.startsWith('sala/')&&e.v))].map(([id,l])=>[id,l.map(([k,{v}])=>({session:+k.split('/')[2],sof:num(v,'sof'),exact:int(v,'exacto')===1,split:num(v,'split'),splits:num(v,'splits'),cars:num(v,'coches'),sofs:isObj(v.sofs)?Object.fromEntries(Object.entries(v.sofs).filter(x=>typeof x[1]==='number').slice(0,10)):{}})).sort((a,b)=>a.session-b.session)]));
    this.plans={rev:this.rev,cal,races,others,rooms}}
-  const {races,others,rooms}=this.plans;return {me:this.me,undo:this.back.length>0,ready:true,error:this.error,waiting:this.s.espera.length,rating:0,pilots,races,others,rooms}}
+  const {races,others,rooms}=this.plans;return {me:same[this.me]||this.me,undo:this.back.length>0,ready:true,error:this.error,waiting:this.s.espera.length,rating:0,pilots,races,others,rooms}}
  async cars(race,session){const t=str(this.s.datos[`sala/${race}/${session}`]?.v,'filas');if(!t)return [];const b=un64(t);
   const j=b[0]===0x1f&&b[1]===0x8b?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode((await import('./brotli.js')).default(b));
   return JSON.parse(j).map(r=>Object.fromEntries(Object.entries(r).map(([k,v])=>[k[0].toLowerCase()+k.slice(1),v])))}
@@ -191,20 +196,30 @@ const RS={cal:null,d:null,txt:'',v:'',all:false,at:0,race:'',who:'',late:false,h
 $('#t-resistencia').append(el('h2',{textContent:'Carreras de resistencia'}),RS.head,el('div',{className:'row rsn'},RS.now,RS.undo),RS.body);
 {const TEAMS=['Blue','Red','Yellow'],TINT={Blue:'#4aa3ff',Red:'#ff6a5f',Yellow:'#ffd23f'},INK=['#6fb1e0','#ffb92e','#3fd98a','#e08be0','#ff8d6b','#b7c4d6','#a5a0ff','#d6d95a'],WAY={si:'Va',duda:'Duda',no:'No va'};
  const full=t=>'Electric Motorsport '+t,ms=c=>c.horas*36e5,hourOf=(h,o)=>new Date(h*36e5).toLocaleString('es-ES',{timeZone:'Europe/Madrid',...o}),clock=h=>+hourOf(h,{hour:'2-digit',hourCycle:'h23'}),night=h=>{const c=clock(h);return c>=23||c<7};
- const info=id=>RS.d?.races[id]||{...none,results:RS.d?.others.find(x=>x.id===id)?.results||{}},none={votes:[],seats:{},fixes:{},plan:{teams:[],out:[],problem:''}},pilot=id=>RS.d?.pilots.find(p=>p.id===id),name=id=>pilot(id)?.name||'Ya no está',vote=(r,id)=>info(r).votes.find(v=>v.id===id);
+ const info=id=>RS.d?.races[id]||{...none,results:RS.d?.others.find(x=>x.id===id)?.results||{}},none={votes:[],seats:{},fixes:{},plan:{teams:[],out:[],problem:''}},pilot=id=>RS.d?.pilots.find(p=>p.id===id),nice=n=>n.replace(/(^|\s)\p{Ll}/gu,x=>x.toUpperCase()),name=id=>nice(pilot(id)?.name||'')||'Ya no está',vote=(r,id)=>info(r).votes.find(v=>v.id===id);
  const btn=(id,text,on,go,more={})=>el('button',{id,className:'btn'+(on?' on':''),textContent:text,'aria-pressed':!!on,onclick:go,...more}),act=(id,text,go,more={})=>el('button',{id,className:'btn',textContent:text,onclick:go,...more});
  const pick=(id,label,opts,val,go)=>el('select',{id,'aria-label':label,onchange(){go(this.value)}},...opts.map(([v,t])=>el('option',{value:v,textContent:t,selected:v===val})));
- const got=j=>{const t=JSON.stringify(j);RS.d=j;if(t!==RS.txt){RS.txt=t;RS.paint()}};
+ const got=j=>{const t=JSON.stringify(j);RS.d=j;const me=pilot(j.me);if(me&&j.rating&&me.rating!==j.rating&&RS.told!==j.rating){RS.told=j.rating;setMe({irating:j.rating})}if(t!==RS.txt){RS.txt=t;RS.paint()}};
  RS.load=()=>fetch('/api/resistencia').then(async r=>{const j=await r.json();if(!r.ok)throw Error(j.error);got(j)}).catch(()=>{});
  RS.send=(cambios,deshacer=false)=>post('/api/resistencia',{cambios,deshacer}).then(r=>r.json()).then(j=>{document.activeElement?.blur?.();got(j);setTimeout(RS.load,2500)}).catch(e=>{flash(e.message);RS.txt='';RS.load()});
  RS.show=()=>{RS.paint();RS.load();if(Date.now()-RS.at<6e5)return;RS.at=Date.now();if(!RS.cal)RS.head.textContent='Cargando…';
   fetch('/api/calendario').then(async r=>{const j=await r.json();if(!r.ok)throw Error(j.error);RS.cal=j;RS.paint()}).catch(e=>{RS.at=0;if(!RS.cal)RS.head.textContent=e.message||'No se ha podido cargar'})};
  setInterval(()=>{if(!$('#t-resistencia').hidden&&!document.hidden)RS.load()},2e4);
  // Quien vota por primera vez se apunta con el nombre que ya tiene puesto en la app.
- const mine=()=>{const id=RS.d.me,p=pilot(id),n=p?.name||S?.config.driverName?.trim();if(!n){flash('Pon primero tu nombre, aquí arriba');$('#rs-name')?.focus();return null}
+ const mine=()=>{const id=RS.d.me,p=pilot(id),n=p?.name||S?.config.driverName?.trim();if(!n){flash('Pon primero tu nombre, arriba del calendario');$('#rs-name')?.focus();return null}
   return p&&(!RS.d.rating||p.rating===RS.d.rating)?[]:[{clave:'piloto/'+id,valor:{nombre:n,irating:RS.d.rating||p?.rating||0}}]};
  const setVote=(c,id,ch)=>{const v=vote(c.id,id)||{va:'',clases:c.clases,no:[],pref:[]},n={va:v.va,clases:v.clases,no:v.no,pref:v.pref,...ch},me=id===RS.d.me?mine():[];if(me)RS.send([...me,{clave:`voto/${c.id}/${id}`,valor:n.va?n:null}])};
- const setMe=ch=>{const p=pilot(RS.d.me);RS.send([{clave:'piloto/'+RS.d.me,valor:{nombre:p?.name||S?.config.driverName||'',irating:RS.d.rating||p?.rating||0,...ch}}])};
+ // Quien usa dos ordenadores tiene dos números: lo suyo se cambia en todos a la vez.
+ const setPilot=(p,v)=>RS.send((p?.ids||[RS.d.me]).map(id=>({clave:'piloto/'+id,valor:v}))),setMe=ch=>{const p=pilot(RS.d.me);setPilot(p,{nombre:p?.name||S?.config.driverName||'',irating:RS.d.rating||p?.rating||0,...ch})};
+ // La ficha del equipo: cada piloto una vez, de más a menos iRating.
+ const HUES=['#1fcbf2','#ffb92e','#3fd98a','#e08be0','#ff8d6b','#a5a0ff','#d6d95a','#6fb1e0'],hue=id=>HUES[parseInt(id.slice(0,4),16)%HUES.length],initials=n=>n.split(' ').filter(Boolean).slice(0,2).map(x=>[...x][0].toUpperCase()).join(''),thousands=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.');
+ const roster=()=>{const l=[...RS.d.pilots].sort((a,b)=>b.rating-a.rating),r=l.filter(p=>p.rating),avg=r.length?Math.round(r.reduce((a,p)=>a+p.rating,0)/r.length):0;if(!l.length)return [];
+  return [el('div',{className:'crw'},el('div',{className:'crh'},el('h3',{textContent:'Electric Motorsport'}),el('small',{textContent:[l.length===1?'1 piloto':l.length+' pilotos',avg&&'media de '+thousands(avg)].filter(Boolean).join(' · ')})),
+   el('div',{className:'crl'},...l.map(p=>{const me=p.id===RS.d.me;return el('button',{id:'rs-w'+p.id,className:'crc'+(me?' me':''),style:`--hue:${hue(p.id)}`,'aria-expanded':RS.edit===p.id,title:'Cambiar el nombre o el iRating',onclick(){RS.edit=RS.edit===p.id?'':p.id;RS.paint()}},el('i',{textContent:initials(p.name),'aria-hidden':'true'}),el('span',{},el('b',{textContent:nice(p.name)}),...(me?[el('small',{textContent:'Tú'})]:[])),el('strong',{},p.rating?thousands(p.rating):'–',el('small',{textContent:'iRating'})))})),
+   ...l.filter(p=>p.id===RS.edit).map(editor))]};
+ const editor=p=>{const me=p.id===RS.d.me,auto=me&&RS.d.rating,n=el('input',{type:'text',id:'rs-en',maxLength:40,value:p.name,'aria-label':'Nombre'}),i=el('input',{type:'number',id:'rs-ei',min:0,max:15000,value:auto||p.rating||'',disabled:!!auto,title:auto?'Lo da iRacing':'','aria-label':'iRating'});
+  return el('form',{className:'row cre',onsubmit(e){e.preventDefault();const name=n.value.trim();if(!name)return flash('Pon un nombre');RS.edit='';document.activeElement?.blur?.();setPilot(p,{nombre:name,irating:Math.min(15000,Math.max(0,Math.round(+i.value||0)))})}},n,el('label',{},'iRating ',i),el('button',{className:'btn on',textContent:'Guardar'}),
+   RS.drop===p.id?act('rs-ed','¿Seguro? Se quita de todas las carreras',()=>{RS.edit=RS.drop='';setPilot(p,null)},{type:'button'}):act('rs-ed','Quitar del equipo',()=>{RS.drop=p.id;RS.paint()},{type:'button'}),el('small',{textContent:'Dos con el mismo nombre se juntan en uno. Si sois dos que os llamáis igual, poned el apellido.'}))};
  const classes=(c,id,k)=>{const v=vote(c.id,id),l=v?.clases.length?v.clases:c.clases;return c.clases.map(x=>btn(`rs-${k}-${x}`,x,l.includes(x),()=>{const n=l.includes(x)?l.filter(y=>y!==x):[...l,x];n.length?setVote(c,id,{clases:n}):flash('Deja al menos una clase')}))};
  // Lo que hay puesto a mano en un equipo, más lo que se cambie. Al tocar los relevos se fija todo: van atados a esa salida y a esos pilotos.
  const fixed=(c,t,ch={})=>{const x=info(c.id).fixes[t]||{},n={...(x.clase&&{clase:t0(c,t).class}),...(x.salida&&{salida:t0(c,t).slot}),...(x.retraso&&{retraso:t0(c,t).delay}),...(x.relevos&&{relevos:list(t0(c,t).stints)}),...ch};for(const k in n)if(n[k]==null)delete n[k];return {clave:`equipo/${c.id}/${t}`,valor:Object.keys(n).length?n:null}},
@@ -235,7 +250,7 @@ $('#t-resistencia').append(el('h2',{textContent:'Carreras de resistencia'}),RS.h
    el('div',{className:'row'},act('rs-hn','Prefiere la noche',()=>fill(pref,no)),act('rs-hx','No puede de noche',()=>fill(no,pref)),act('rs-hc','Puede siempre',()=>{no.clear();pref.clear();save()}),act('rs-hz','Cerrar',()=>{RS.who='';RS.paint()})))}
 
  function people(c){const i=info(c.id),row=p=>{const v=vote(c.id,p.id),where=i.plan.teams.find(t=>t.drivers.includes(p.id))?.team,k='p'+p.id;
-   return el('div',{className:'set rsp'},el('span',{},p.name+(p.id===RS.d.me?' (tú)':''),el('small',{textContent:[p.rating?p.rating+' de iRating':'Sin iRating puesto',v?.pref.length&&'prefiere '+v.pref.length+' h',v?.no.length&&'no puede '+v.no.length+' h'].filter(Boolean).join(', ')})),
+   return el('div',{className:'set rsp'},el('span',{},nice(p.name)+(p.id===RS.d.me?' (tú)':''),el('small',{textContent:[p.rating?p.rating+' de iRating':'Sin iRating puesto',v?.pref.length&&'prefiere '+v.pref.length+' h',v?.no.length&&'no puede '+v.no.length+' h'].filter(Boolean).join(', ')})),
     el('div',{className:'row'},pick(`rs-${k}-v`,'¿Va '+p.name+'?',[['','Sin contestar'],...Object.entries(WAY)],v?.va||'',x=>setVote(c,p.id,{va:x})),
      ...(v&&v.va!=='no'?[...classes(c,p.id,k),act(`rs-${k}-h`,'Horas',()=>{RS.who=RS.who===p.id?'':p.id;RS.paint()},{'aria-expanded':RS.who===p.id})]:[]),
      ...(v?.va==='si'?[pick(`rs-${k}-t`,'Equipo de '+p.name,[['','Automático'+(where&&!i.seats[p.id]?': '+where:'')],...TEAMS.map(t=>[t,t])],i.seats[p.id]||'',x=>RS.send([{clave:`sitio/${c.id}/${p.id}`,valor:x?{equipo:x}:null}]))]:[])))};
@@ -306,8 +321,7 @@ $('#t-resistencia').append(el('h2',{textContent:'Carreras de resistencia'}),RS.h
   RS.head.hidden=!!one;RS.head.textContent=l.length?'GT3, LMP2 y GTP. Todas las horas son de España.':'No quedan carreras en el calendario.';
   if(one)RS.body.replaceChildren(...plan(one));
   else{const ours=l.filter(c=>info(c.id).votes.some(v=>v.va==='si')),kinds=[...new Set(l.map(c=>c.tipo))].sort(),show=RS.v==='-'?past:RS.v==='*'?ours:RS.v?l.filter(c=>c.tipo===RS.v):[...loose().filter(c=>done(c).some(([t,r])=>live(c,r))),...l],few=RS.all?show:show.slice(0,8),p=pilot(d?.me);
-   RS.body.replaceChildren(...(!d?[]:d.ready?[el('div',{className:'row'},el('input',{type:'text',id:'rs-name','aria-label':'Tu nombre',placeholder:'Tu nombre',maxLength:40,value:p?.name||S?.config.driverName||'',onchange(){if(this.value.trim())setMe({nombre:this.value.trim()})}}),
-      el('label',{},'iRating ',el('input',{type:'number',id:'rs-ir',min:0,max:15000,value:d.rating||p?.rating||'',disabled:!!d.rating,title:d.rating?'Lo da iRacing':'Sale solo cuando entras en iRacing',onchange(){setMe({irating:Math.min(15000,Math.max(0,Math.round(+this.value||0)))})}})),...phone())]
+   RS.body.replaceChildren(...(!d?[]:d.ready?[...roster(),el('div',{className:'row'},...(p?[]:[el('input',{type:'text',id:'rs-name','aria-label':'Tu nombre',placeholder:'Tu nombre',maxLength:40,value:S?.config.driverName||'',onchange(){if(this.value.trim())setMe({nombre:this.value.trim()})}})]),...phone())]
      :[el('div',{className:'plan'},'Para decir si corres y ver el planning hace falta el código de tu equipo.',el('div',{className:'row'},act('rs-code','Poner el código',()=>{$('#b-ranking').click();$('#c-rankCode').focus()})))]),
     el('div',{className:'row'},...(l.length?['',...(ours.length?['*']:[]),...kinds]:[]).concat(past.length?['-']:[]).map(k=>btn('rs-k'+k,k==='-'?`Resultados (${past.length})`:k==='*'?`Las nuestras (${ours.length})`:k||'Todas',k===RS.v,()=>{RS.v=k;RS.all=false;RS.paint()}))),...(RS.v==='-'?[...(d?.ready?[upload()]:[]),el('div',{className:'rsr'},...tally(past))]:[]),...few.map(card),
     ...(show.length>8?[act('rs-more',RS.all?'Ver menos':`Ver las ${show.length}`,()=>{RS.all=!RS.all;RS.paint()},{style:'margin-top:12px'})]:[]))}
@@ -320,7 +334,7 @@ const ask=(title,text,...k)=>{$('#t-resistencia').hidden=true;$('#in').hidden=fa
 function askCode(msg=''){const i=el('input',{type:'text',placeholder:'Código del equipo',autocomplete:'off',autocapitalize:'characters','aria-label':'Código del equipo'});
  ask('Resistencias','Pon el código de tu equipo. Es el mismo de la app, en «Ranking».',el('form',{onsubmit(e){e.preventDefault();if(tidy(i.value).length<3)return flash('Pon el código entero');start(i.value,'',true)}},i,el('button',{className:'btn on',textContent:'Entrar'})),el('p',{className:'guess',role:'alert',textContent:msg}))}
 function askWho(){const i=el('input',{type:'text',placeholder:'Tu nombre',maxLength:40,'aria-label':'Tu nombre'}),l=E.pilots(),be=id=>{E.me=id;enter()};
- ask('¿Quién eres?',l.length?'Si ya usas la app, toca tu nombre: así no sales dos veces.':'Escribe tu nombre para apuntarte.',el('div',{className:'who'},...l.map(p=>el('button',{className:'btn',textContent:p.name,onclick:()=>be(p.id)}))),
+ ask('¿Quién eres?',l.length?'Si ya usas la app, toca tu nombre: así no sales dos veces.':'Escribe tu nombre para apuntarte.',el('div',{className:'who'},...l.map(p=>el('button',{className:'btn',onclick:()=>be(p.id)},p.name.replace(/(^|\s)\p{Ll}/gu,x=>x.toUpperCase()),...(p.rating?[el('small',{textContent:p.rating})]:[])))),
   el('form',{onsubmit(e){e.preventDefault();const n=i.value.trim();if(!n)return;const same=l.find(p=>plainT(p.name)===plainT(n));if(same)return be(same.id);const id=newId(4);E.me=id;E.write([{clave:'piloto/'+id,valor:{nombre:n,irating:0}}],true);enter()}},i,el('button',{className:'btn on',textContent:l.length?'No estoy: apuntarme':'Apuntarme'})))}
 function enter(){try{localStorage.setItem('yo',JSON.stringify({codigo:E.code,id:E.me}))}catch{}
  history.replaceState(null,'',link(E.me));      // al guardarla en la pantalla de inicio, el iPhone abre esta misma dirección y no pregunta otra vez
@@ -329,7 +343,7 @@ async function start(code,id,typed){
  ask('Resistencias','Cargando…');E=await new Equipo(code,id,{...CONF,brand:'Electric Motorsport'}).open();if(!E.pilots().length||typed||!id)await E.sync(0);
  if(typed&&!E.error&&!Object.keys(E.s.datos).length){const c=E.code;ask('¿Equipo nuevo?',`Con el código ${c} no hay nada todavía. Si tu equipo ya lo usa, revisa que esté bien escrito.`,el('div',{className:'who'},el('button',{className:'btn on',textContent:'Corregir el código',onclick:()=>askCode()}),el('button',{className:'btn',textContent:'Es correcto, seguir',onclick:askWho})));return}
  if(typed&&E.error&&!E.pilots().length)return askCode(E.error+'.');
- id&&(E.pilots().some(p=>p.id===id)||E.error)?enter():askWho()}
+ id&&(E.pilots().some(p=>p.ids.includes(id))||E.error)?enter():askWho()}
 function go(){const m=decodeURIComponent(location.hash.slice(1)).match(/^([A-Za-z0-9]{3,24})(?:\.([a-f0-9]{8}))?$/);let s;try{s=JSON.parse(localStorage.getItem('yo'))}catch{}
  const code=m?tidy(m[1]):s?.codigo;if(!code)return askCode();start(code,m?.[2]||(s?.codigo===code?s.id:''))}
 $('#b-share').onclick=()=>{const d={title:document.title,text:'Resistencias del equipo: di si corres y mira el planning',url:link()};navigator.share?navigator.share(d).catch(()=>{}):navigator.clipboard.writeText(d.url).then(()=>flash('Enlace copiado. Pásalo a tu equipo'),()=>flash('No se ha podido copiar'))};
