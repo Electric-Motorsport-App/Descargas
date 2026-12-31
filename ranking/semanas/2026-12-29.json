@@ -1,0 +1,241 @@
+{
+ "semana": "2026-12-29",
+ "fin": "2027-01-05",
+ "prueba": false,
+ "reglas": {
+  "pilotosMinimos": 1,
+  "vueltasSeguidas": 10,
+  "margenPropio": 0.02,
+  "margenLider": 0.04,
+  "pesoVelocidad": 0.6,
+  "puntosPorCientoVelocidad": 20,
+  "puntosPorCientoEstabilidad": 50,
+  "pilotosPorEquipo": 3
+ },
+ "general": [
+  {
+   "nombre": "Javier Enamorado",
+   "equipo": "Electric Motorsport",
+   "mejor": 134.107,
+   "pista": 22,
+   "vueltas": 6,
+   "estable": null,
+   "velocidad": 104.9,
+   "estabilidad": 0,
+   "total": 62.9,
+   "tabla": "BMW M4 G82 GT4 EVO|Road America, Full Course|seco",
+   "coche": "BMW M4 G82 GT4 EVO",
+   "circuito": "Road America, Full Course",
+   "mojado": false
+  },
+  {
+   "nombre": "Ivan M. Delgado",
+   "equipo": "Electric Motorsport",
+   "mejor": 124.4697,
+   "pista": 21,
+   "vueltas": 11,
+   "estable": null,
+   "velocidad": 100,
+   "estabilidad": 0,
+   "total": 60,
+   "tabla": "Lamborghini Temerario GT3|Circuit Paul Ricard, Grand Prix|seco",
+   "coche": "Lamborghini Temerario GT3",
+   "circuito": "Circuit Paul Ricard, Grand Prix",
+   "mojado": false
+  },
+  {
+   "nombre": "Pequerul Guillermo",
+   "equipo": "Electric Motorsport",
+   "mejor": 134.4608,
+   "pista": 37,
+   "vueltas": 13,
+   "estable": null,
+   "velocidad": 99.7,
+   "estabilidad": 0,
+   "total": 59.8,
+   "tabla": "BMW M4 G82 GT4 EVO|Road America, Full Course|seco",
+   "coche": "BMW M4 G82 GT4 EVO",
+   "circuito": "Road America, Full Course",
+   "mojado": false
+  },
+  {
+   "nombre": "Diego Rovina Blanco",
+   "equipo": "Electric Motorsport",
+   "mejor": 134.7457,
+   "pista": 24,
+   "vueltas": 30,
+   "estable": null,
+   "velocidad": 95.4,
+   "estabilidad": 0,
+   "total": 57.2,
+   "tabla": "BMW M4 G82 GT4 EVO|Road America, Full Course|seco",
+   "coche": "BMW M4 G82 GT4 EVO",
+   "circuito": "Road America, Full Course",
+   "mojado": false
+  }
+ ],
+ "rapidos": [
+  {
+   "nombre": "Javier Enamorado",
+   "equipo": "Electric Motorsport",
+   "mejor": 134.107,
+   "pista": 22,
+   "vueltas": 6,
+   "estable": null,
+   "velocidad": 104.9,
+   "estabilidad": 0,
+   "total": 62.9,
+   "tabla": "BMW M4 G82 GT4 EVO|Road America, Full Course|seco",
+   "coche": "BMW M4 G82 GT4 EVO",
+   "circuito": "Road America, Full Course",
+   "mojado": false
+  },
+  {
+   "nombre": "Ivan M. Delgado",
+   "equipo": "Electric Motorsport",
+   "mejor": 124.4697,
+   "pista": 21,
+   "vueltas": 11,
+   "estable": null,
+   "velocidad": 100,
+   "estabilidad": 0,
+   "total": 60,
+   "tabla": "Lamborghini Temerario GT3|Circuit Paul Ricard, Grand Prix|seco",
+   "coche": "Lamborghini Temerario GT3",
+   "circuito": "Circuit Paul Ricard, Grand Prix",
+   "mojado": false
+  },
+  {
+   "nombre": "Pequerul Guillermo",
+   "equipo": "Electric Motorsport",
+   "mejor": 134.4608,
+   "pista": 37,
+   "vueltas": 13,
+   "estable": null,
+   "velocidad": 99.7,
+   "estabilidad": 0,
+   "total": 59.8,
+   "tabla": "BMW M4 G82 GT4 EVO|Road America, Full Course|seco",
+   "coche": "BMW M4 G82 GT4 EVO",
+   "circuito": "Road America, Full Course",
+   "mojado": false
+  },
+  {
+   "nombre": "Diego Rovina Blanco",
+   "equipo": "Electric Motorsport",
+   "mejor": 134.7457,
+   "pista": 24,
+   "vueltas": 30,
+   "estable": null,
+   "velocidad": 95.4,
+   "estabilidad": 0,
+   "total": 57.2,
+   "tabla": "BMW M4 G82 GT4 EVO|Road America, Full Course|seco",
+   "coche": "BMW M4 G82 GT4 EVO",
+   "circuito": "Road America, Full Course",
+   "mojado": false
+  }
+ ],
+ "estables": [],
+ "equipos": [
+  {
+   "equipo": "Electric Motorsport",
+   "puntos": 60.9,
+   "pilotos": [
+    "Javier Enamorado",
+    "Ivan M. Delgado",
+    "Pequerul Guillermo"
+   ]
+  }
+ ],
+ "tablas": [
+  {
+   "clave": "BMW M4 G82 GT4 EVO|Road America, Full Course|seco",
+   "coche": "BMW M4 G82 GT4 EVO",
+   "circuito": "Road America, Full Course",
+   "mojado": false,
+   "puntua": true,
+   "filas": [
+    {
+     "nombre": "Javier Enamorado",
+     "equipo": "Electric Motorsport",
+     "mejor": 134.107,
+     "pista": 22,
+     "vueltas": 6,
+     "estable": null,
+     "velocidad": 104.9,
+     "estabilidad": 0,
+     "total": 62.9
+    },
+    {
+     "nombre": "Pequerul Guillermo",
+     "equipo": "Electric Motorsport",
+     "mejor": 134.4608,
+     "pista": 37,
+     "vueltas": 13,
+     "estable": null,
+     "velocidad": 99.7,
+     "estabilidad": 0,
+     "total": 59.8
+    },
+    {
+     "nombre": "Diego Rovina Blanco",
+     "equipo": "Electric Motorsport",
+     "mejor": 134.7457,
+     "pista": 24,
+     "vueltas": 30,
+     "estable": null,
+     "velocidad": 95.4,
+     "estabilidad": 0,
+     "total": 57.2
+    }
+   ]
+  },
+  {
+   "clave": "Lamborghini Temerario GT3|Circuit Paul Ricard, Grand Prix|seco",
+   "coche": "Lamborghini Temerario GT3",
+   "circuito": "Circuit Paul Ricard, Grand Prix",
+   "mojado": false,
+   "puntua": true,
+   "filas": [
+    {
+     "nombre": "Ivan M. Delgado",
+     "equipo": "Electric Motorsport",
+     "mejor": 124.4697,
+     "pista": 21,
+     "vueltas": 11,
+     "estable": null,
+     "velocidad": 100,
+     "estabilidad": 0,
+     "total": 60
+    }
+   ]
+  },
+  {
+   "clave": "Mercedes-AMG GT3 2020|Nordschleife Industriefahrten|seco",
+   "coche": "Mercedes-AMG GT3 2020",
+   "circuito": "Nordschleife Industriefahrten",
+   "mojado": false,
+   "puntua": true,
+   "filas": [
+    {
+     "nombre": "Javier Enamorado",
+     "equipo": "Electric Motorsport",
+     "mejor": 400.2093,
+     "pista": 27,
+     "vueltas": 1,
+     "estable": null,
+     "velocidad": 100,
+     "estabilidad": 0,
+     "total": 60
+    }
+   ]
+  }
+ ],
+ "vueltas": {
+  "cuentan": 61,
+  "descartadas": 70,
+  "revision": 0
+ },
+ "cerrada": false
+}
