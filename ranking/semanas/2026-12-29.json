@@ -48,7 +48,7 @@
    "equipo": "Electric Motorsport",
    "mejor": 124.4697,
    "pista": 21,
-   "vueltas": 11,
+   "vueltas": 18,
    "estable": null,
    "velocidad": 100,
    "estabilidad": 0,
@@ -110,7 +110,7 @@
    "equipo": "Electric Motorsport",
    "mejor": 124.4697,
    "pista": 21,
-   "vueltas": 11,
+   "vueltas": 18,
    "estable": null,
    "velocidad": 100,
    "estabilidad": 0,
@@ -203,7 +203,7 @@
      "equipo": "Electric Motorsport",
      "mejor": 124.4697,
      "pista": 21,
-     "vueltas": 11,
+     "vueltas": 18,
      "estable": null,
      "velocidad": 100,
      "estabilidad": 0,
@@ -233,8 +233,8 @@
   }
  ],
  "vueltas": {
-  "cuentan": 23,
-  "descartadas": 70,
+  "cuentan": 30,
+  "descartadas": 75,
   "revision": 38
  },
  "cerrada": false
