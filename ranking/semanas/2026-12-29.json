@@ -14,30 +14,15 @@
  },
  "general": [
   {
-   "nombre": "Diego Rovina Blanco",
+   "nombre": "Javier Enamorado",
    "equipo": "Electric Motorsport",
-   "mejor": 135.8103,
-   "pista": 24,
+   "mejor": 134.107,
+   "pista": 22,
    "vueltas": 6,
    "estable": null,
-   "velocidad": 109,
+   "velocidad": 104.9,
    "estabilidad": 0,
-   "total": 65.4,
-   "tabla": "BMW M4 G82 GT4 EVO|Road America, Full Course|seco",
-   "coche": "BMW M4 G82 GT4 EVO",
-   "circuito": "Road America, Full Course",
-   "mojado": false
-  },
-  {
-   "nombre": "Pequerul Guillermo",
-   "equipo": "Electric Motorsport",
-   "mejor": 136.0563,
-   "pista": 37,
-   "vueltas": 4,
-   "estable": null,
-   "velocidad": 105.4,
-   "estabilidad": 0,
-   "total": 63.2,
+   "total": 62.9,
    "tabla": "BMW M4 G82 GT4 EVO|Road America, Full Course|seco",
    "coche": "BMW M4 G82 GT4 EVO",
    "circuito": "Road America, Full Course",
@@ -59,47 +44,47 @@
    "mojado": false
   },
   {
-   "nombre": "Javier Enamorado",
+   "nombre": "Pequerul Guillermo",
    "equipo": "Electric Motorsport",
-   "mejor": 400.2093,
-   "pista": 27,
-   "vueltas": 1,
+   "mejor": 134.4608,
+   "pista": 37,
+   "vueltas": 13,
    "estable": null,
-   "velocidad": 100,
+   "velocidad": 99.7,
    "estabilidad": 0,
-   "total": 60,
-   "tabla": "Mercedes-AMG GT3 2020|Nordschleife Industriefahrten|seco",
-   "coche": "Mercedes-AMG GT3 2020",
-   "circuito": "Nordschleife Industriefahrten",
+   "total": 59.8,
+   "tabla": "BMW M4 G82 GT4 EVO|Road America, Full Course|seco",
+   "coche": "BMW M4 G82 GT4 EVO",
+   "circuito": "Road America, Full Course",
+   "mojado": false
+  },
+  {
+   "nombre": "Diego Rovina Blanco",
+   "equipo": "Electric Motorsport",
+   "mejor": 134.7457,
+   "pista": 24,
+   "vueltas": 30,
+   "estable": null,
+   "velocidad": 95.4,
+   "estabilidad": 0,
+   "total": 57.2,
+   "tabla": "BMW M4 G82 GT4 EVO|Road America, Full Course|seco",
+   "coche": "BMW M4 G82 GT4 EVO",
+   "circuito": "Road America, Full Course",
    "mojado": false
   }
  ],
  "rapidos": [
   {
-   "nombre": "Diego Rovina Blanco",
+   "nombre": "Javier Enamorado",
    "equipo": "Electric Motorsport",
-   "mejor": 135.8103,
-   "pista": 24,
+   "mejor": 134.107,
+   "pista": 22,
    "vueltas": 6,
    "estable": null,
-   "velocidad": 109,
+   "velocidad": 104.9,
    "estabilidad": 0,
-   "total": 65.4,
-   "tabla": "BMW M4 G82 GT4 EVO|Road America, Full Course|seco",
-   "coche": "BMW M4 G82 GT4 EVO",
-   "circuito": "Road America, Full Course",
-   "mojado": false
-  },
-  {
-   "nombre": "Pequerul Guillermo",
-   "equipo": "Electric Motorsport",
-   "mejor": 136.0563,
-   "pista": 37,
-   "vueltas": 4,
-   "estable": null,
-   "velocidad": 105.4,
-   "estabilidad": 0,
-   "total": 63.2,
+   "total": 62.9,
    "tabla": "BMW M4 G82 GT4 EVO|Road America, Full Course|seco",
    "coche": "BMW M4 G82 GT4 EVO",
    "circuito": "Road America, Full Course",
@@ -121,18 +106,33 @@
    "mojado": false
   },
   {
-   "nombre": "Javier Enamorado",
+   "nombre": "Pequerul Guillermo",
    "equipo": "Electric Motorsport",
-   "mejor": 400.2093,
-   "pista": 27,
-   "vueltas": 1,
+   "mejor": 134.4608,
+   "pista": 37,
+   "vueltas": 13,
    "estable": null,
-   "velocidad": 100,
+   "velocidad": 99.7,
    "estabilidad": 0,
-   "total": 60,
-   "tabla": "Mercedes-AMG GT3 2020|Nordschleife Industriefahrten|seco",
-   "coche": "Mercedes-AMG GT3 2020",
-   "circuito": "Nordschleife Industriefahrten",
+   "total": 59.8,
+   "tabla": "BMW M4 G82 GT4 EVO|Road America, Full Course|seco",
+   "coche": "BMW M4 G82 GT4 EVO",
+   "circuito": "Road America, Full Course",
+   "mojado": false
+  },
+  {
+   "nombre": "Diego Rovina Blanco",
+   "equipo": "Electric Motorsport",
+   "mejor": 134.7457,
+   "pista": 24,
+   "vueltas": 30,
+   "estable": null,
+   "velocidad": 95.4,
+   "estabilidad": 0,
+   "total": 57.2,
+   "tabla": "BMW M4 G82 GT4 EVO|Road America, Full Course|seco",
+   "coche": "BMW M4 G82 GT4 EVO",
+   "circuito": "Road America, Full Course",
    "mojado": false
   }
  ],
@@ -140,11 +140,11 @@
  "equipos": [
   {
    "equipo": "Electric Motorsport",
-   "puntos": 62.9,
+   "puntos": 60.9,
    "pilotos": [
-    "Diego Rovina Blanco",
-    "Pequerul Guillermo",
-    "Ivan M. Delgado"
+    "Javier Enamorado",
+    "Ivan M. Delgado",
+    "Pequerul Guillermo"
    ]
   }
  ],
@@ -157,37 +157,37 @@
    "puntua": true,
    "filas": [
     {
-     "nombre": "Diego Rovina Blanco",
+     "nombre": "Javier Enamorado",
      "equipo": "Electric Motorsport",
-     "mejor": 135.8103,
-     "pista": 24,
+     "mejor": 134.107,
+     "pista": 22,
      "vueltas": 6,
      "estable": null,
-     "velocidad": 109,
+     "velocidad": 104.9,
      "estabilidad": 0,
-     "total": 65.4
+     "total": 62.9
     },
     {
      "nombre": "Pequerul Guillermo",
      "equipo": "Electric Motorsport",
-     "mejor": 136.0563,
+     "mejor": 134.4608,
      "pista": 37,
-     "vueltas": 4,
+     "vueltas": 13,
      "estable": null,
-     "velocidad": 105.4,
+     "velocidad": 99.7,
      "estabilidad": 0,
-     "total": 63.2
+     "total": 59.8
     },
     {
-     "nombre": "Javier Enamorado",
+     "nombre": "Diego Rovina Blanco",
      "equipo": "Electric Motorsport",
-     "mejor": 137.414,
-     "pista": 37,
-     "vueltas": 1,
+     "mejor": 134.7457,
+     "pista": 24,
+     "vueltas": 30,
      "estable": null,
-     "velocidad": 85.5,
+     "velocidad": 95.4,
      "estabilidad": 0,
-     "total": 51.3
+     "total": 57.2
     }
    ]
   },
@@ -233,9 +233,9 @@
   }
  ],
  "vueltas": {
-  "cuentan": 30,
+  "cuentan": 68,
   "descartadas": 75,
-  "revision": 38
+  "revision": 0
  },
  "cerrada": false
 }
