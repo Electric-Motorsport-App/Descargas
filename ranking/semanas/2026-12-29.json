@@ -29,6 +29,21 @@
    "mojado": false
   },
   {
+   "nombre": "Alberto Calderon",
+   "equipo": "Electric Motorsport",
+   "mejor": 124.2009,
+   "pista": 22,
+   "vueltas": 6,
+   "estable": null,
+   "velocidad": 102.2,
+   "estabilidad": 0,
+   "total": 61.3,
+   "tabla": "Lamborghini Temerario GT3|Circuit Paul Ricard, Grand Prix|seco",
+   "coche": "Lamborghini Temerario GT3",
+   "circuito": "Circuit Paul Ricard, Grand Prix",
+   "mojado": false
+  },
+  {
    "nombre": "Diego Rovina Blanco",
    "equipo": "Electric Motorsport",
    "mejor": 148.5234,
@@ -50,9 +65,9 @@
    "pista": 21,
    "vueltas": 18,
    "estable": null,
-   "velocidad": 100,
+   "velocidad": 97.8,
    "estabilidad": 0,
-   "total": 60,
+   "total": 58.7,
    "tabla": "Lamborghini Temerario GT3|Circuit Paul Ricard, Grand Prix|seco",
    "coche": "Lamborghini Temerario GT3",
    "circuito": "Circuit Paul Ricard, Grand Prix",
@@ -106,6 +121,21 @@
    "mojado": false
   },
   {
+   "nombre": "Alberto Calderon",
+   "equipo": "Electric Motorsport",
+   "mejor": 124.2009,
+   "pista": 22,
+   "vueltas": 6,
+   "estable": null,
+   "velocidad": 102.2,
+   "estabilidad": 0,
+   "total": 61.3,
+   "tabla": "Lamborghini Temerario GT3|Circuit Paul Ricard, Grand Prix|seco",
+   "coche": "Lamborghini Temerario GT3",
+   "circuito": "Circuit Paul Ricard, Grand Prix",
+   "mojado": false
+  },
+  {
    "nombre": "Diego Rovina Blanco",
    "equipo": "Electric Motorsport",
    "mejor": 148.5234,
@@ -121,21 +151,6 @@
    "mojado": true
   },
   {
-   "nombre": "Ivan M. Delgado",
-   "equipo": "Electric Motorsport",
-   "mejor": 124.4697,
-   "pista": 21,
-   "vueltas": 18,
-   "estable": null,
-   "velocidad": 100,
-   "estabilidad": 0,
-   "total": 60,
-   "tabla": "Lamborghini Temerario GT3|Circuit Paul Ricard, Grand Prix|seco",
-   "coche": "Lamborghini Temerario GT3",
-   "circuito": "Circuit Paul Ricard, Grand Prix",
-   "mojado": false
-  },
-  {
    "nombre": "Pequerul Guillermo",
    "equipo": "Electric Motorsport",
    "mejor": 134.4608,
@@ -148,6 +163,21 @@
    "tabla": "BMW M4 G82 GT4 EVO|Road America, Full Course|seco",
    "coche": "BMW M4 G82 GT4 EVO",
    "circuito": "Road America, Full Course",
+   "mojado": false
+  },
+  {
+   "nombre": "Ivan M. Delgado",
+   "equipo": "Electric Motorsport",
+   "mejor": 124.4697,
+   "pista": 21,
+   "vueltas": 18,
+   "estable": null,
+   "velocidad": 97.8,
+   "estabilidad": 0,
+   "total": 58.7,
+   "tabla": "Lamborghini Temerario GT3|Circuit Paul Ricard, Grand Prix|seco",
+   "coche": "Lamborghini Temerario GT3",
+   "circuito": "Circuit Paul Ricard, Grand Prix",
    "mojado": false
   },
   {
@@ -170,11 +200,11 @@
  "equipos": [
   {
    "equipo": "Electric Motorsport",
-   "puntos": 60.6,
+   "puntos": 61.1,
    "pilotos": [
     "Javier Enamorado",
-    "Diego Rovina Blanco",
-    "Ivan M. Delgado"
+    "Alberto Calderon",
+    "Diego Rovina Blanco"
    ]
   }
  ],
@@ -233,6 +263,37 @@
    ]
   },
   {
+   "clave": "Lamborghini Temerario GT3|Circuit Paul Ricard, Grand Prix|seco",
+   "coche": "Lamborghini Temerario GT3",
+   "circuito": "Circuit Paul Ricard, Grand Prix",
+   "mojado": false,
+   "puntua": true,
+   "filas": [
+    {
+     "nombre": "Alberto Calderon",
+     "equipo": "Electric Motorsport",
+     "mejor": 124.2009,
+     "pista": 22,
+     "vueltas": 6,
+     "estable": null,
+     "velocidad": 102.2,
+     "estabilidad": 0,
+     "total": 61.3
+    },
+    {
+     "nombre": "Ivan M. Delgado",
+     "equipo": "Electric Motorsport",
+     "mejor": 124.4697,
+     "pista": 21,
+     "vueltas": 18,
+     "estable": null,
+     "velocidad": 97.8,
+     "estabilidad": 0,
+     "total": 58.7
+    }
+   ]
+  },
+  {
    "clave": "BMW M4 G82 GT4 EVO|Road America, Full Course|mojado",
    "coche": "BMW M4 G82 GT4 EVO",
    "circuito": "Road America, Full Course",
@@ -245,26 +306,6 @@
      "mejor": 148.5234,
      "pista": 23,
      "vueltas": 7,
-     "estable": null,
-     "velocidad": 100,
-     "estabilidad": 0,
-     "total": 60
-    }
-   ]
-  },
-  {
-   "clave": "Lamborghini Temerario GT3|Circuit Paul Ricard, Grand Prix|seco",
-   "coche": "Lamborghini Temerario GT3",
-   "circuito": "Circuit Paul Ricard, Grand Prix",
-   "mojado": false,
-   "puntua": true,
-   "filas": [
-    {
-     "nombre": "Ivan M. Delgado",
-     "equipo": "Electric Motorsport",
-     "mejor": 124.4697,
-     "pista": 21,
-     "vueltas": 18,
      "estable": null,
      "velocidad": 100,
      "estabilidad": 0,
@@ -294,8 +335,8 @@
   }
  ],
  "vueltas": {
-  "cuentan": 118,
-  "descartadas": 143,
+  "cuentan": 124,
+  "descartadas": 147,
   "revision": 0
  },
  "cerrada": false
